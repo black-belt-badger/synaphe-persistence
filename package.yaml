@@ -1,0 +1,20 @@
+name: synaphe-persistence
+version: 0.1.0.0
+license: MIT
+github: black-belt-badger/synaphe-persistence
+synopsis: Checkpoint storage adapters for Synaphe workflows
+dependencies:
+  - base >= 4.20 && < 5
+ghc-options: -Wall -Werror
+library:
+  source-dirs: src
+tests:
+  synaphe-persistence-spec:
+    main: Spec.hs
+    source-dirs: test
+    dependencies:
+      - synaphe-persistence
+      - hspec
+      - QuickCheck
+    build-tools:
+      - hspec-discover:hspec-discover
