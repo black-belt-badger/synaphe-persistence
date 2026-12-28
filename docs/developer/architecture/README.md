@@ -1,12 +1,12 @@
 # Synaphe Persistence architecture
 
-This library will implement the workflow engine’s checkpoint contract. The scaffold exports no database operations yet.
+The SQLite adapter implements the Synaphe v0.8.18 storage contract. See the [transaction and recovery guide](sqlite.md).
 
 ## Checkpoint boundary
 
 [Synaphe](https://github.com/black-belt-badger/synaphe) defines what a run must remember and when work may resume. An adapter implements that contract and imports the relevant database driver. The engine calls the supplied operations. It never imports an adapter.
 
-Start with SQLite. Use the same conformance cases for a future PostgreSQL adapter. Check restoration of pending actions and their identities, competing resumes and failed writes. The [Quint model](https://github.com/black-belt-badger/synaphe/issues/3) will inform the required atomic operations.
+Memory and SQLite run the same engine conformance suite. Additional tests interrupt independent SQLite processes and check the recovered revision, receipt and dispatch authority.
 
 Saving a checkpoint cannot guarantee a single external effect after a crash. The storage contract covers execution progress. Agent memory and approved research have their own owners, even if they share a database.
 
@@ -19,4 +19,4 @@ Saving a checkpoint cannot guarantee a single external effect after a crash. The
 | [synaphe-persistence](https://github.com/black-belt-badger/synaphe-persistence) | Checkpoint storage implementations and adapter conformance tests |
 | [synaphe-demo](https://github.com/black-belt-badger/synaphe-demo) | Executables, application policy, business records and integration examples |
 
-See the [engine architecture](https://github.com/black-belt-badger/synaphe/blob/main/docs/developer/architecture/README.md) for the dependency diagrams. The libraries have no cross-repository build dependencies at this stage.
+See the [engine architecture](https://github.com/black-belt-badger/synaphe/blob/main/docs/developer/architecture/README.md) for the dependency diagrams. This package depends on the public Synaphe engine.

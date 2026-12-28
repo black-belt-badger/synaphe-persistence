@@ -1,3 +1,3 @@
 # Future requirements
 
-Derive adapter conformance cases from [replay research](https://github.com/black-belt-badger/synaphe/issues/2) and the [recovery model](https://github.com/black-belt-badger/synaphe/issues/3). Verify restoration after restart and specify how concurrent resumes behave.
+Exercise this adapter in the downstream [review and restart application](https://github.com/black-belt-badger/synaphe-demo/issues/3). The application supplies its case store, reviewer permissions and receiver evidence.

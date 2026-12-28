@@ -20,13 +20,56 @@ source-repository head
 library
   exposed-modules:
       Synaphe.Persistence
+      Synaphe.Storage.SQLite
+      Synaphe.Storage.SQLite.Testing
   other-modules:
+      Synaphe.Storage.SQLite.Internal
+      Synaphe.Storage.SQLite.SQL
+      Synaphe.Storage.SQLite.Work
       Paths_synaphe_persistence
   hs-source-dirs:
       src
   ghc-options: -Wall -Werror
   build-depends:
       base >=4.20 && <5
+    , binary
+    , bytestring
+    , containers
+    , directory
+    , sqlite-simple >=0.4.19 && <0.5
+    , synaphe ==0.8.18.0
+  default-language: Haskell2010
+
+executable sqlite-review
+  main-is: Main.hs
+  other-modules:
+      Paths_synaphe_persistence
+  hs-source-dirs:
+      examples/review
+  ghc-options: -Wall -Werror
+  build-depends:
+      base >=4.20 && <5
+    , synaphe
+    , synaphe-persistence
+  default-language: Haskell2010
+
+test-suite sqlite-conformance
+  type: exitcode-stdio-1.0
+  main-is: Main.hs
+  other-modules:
+      ProcessRecovery
+      Paths_synaphe_persistence
+  hs-source-dirs:
+      sqlite-tests
+  ghc-options: -Wall -Werror -threaded -with-rtsopts=-N2
+  build-depends:
+      base >=4.20 && <5
+    , directory
+    , process
+    , sqlite-simple
+    , synaphe
+    , synaphe-persistence
+    , unix
   default-language: Haskell2010
 
 test-suite synaphe-persistence-spec

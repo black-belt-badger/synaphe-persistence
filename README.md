@@ -1,9 +1,7 @@
 # Synaphe Persistence
 
-This library will implement the workflow engine’s checkpoint contract. The scaffold exports no database operations yet.
+The Haskell package `synaphe-persistence` implements Synaphe v0.8.18 workflow storage on local SQLite files. Import `Synaphe.Persistence` for the SQLite adapter and `Synaphe.Storage` for the engine contract. The Stack lockfile pins the engine revision and dependencies.
 
-```sh
-stack test
-```
+Run `stack test` to build the package and exercise the shared laws on memory and SQLite, database integrity checks and process-interruption schedules. Once the toolchain and dependencies are installed, the tests use temporary local files and require no network services. Run `verification/review.sh` to exercise a review across three invocations of the downstream Haskell executable.
 
-See the [local architecture](docs/developer/architecture/README.md), the [Synaphe repository map](https://github.com/black-belt-badger/synaphe/blob/main/docs/developer/architecture/README.md) and [contributing guide](CONTRIBUTING.md). The scaffold builds independently with Stack 3.11.1, GHC 9.10.3 and LTS 24.67.
+Read the [user guide](docs/user/README.md) for the example and the [SQLite storage contract](docs/developer/architecture/sqlite.md) for schema, transaction and recovery details.
